@@ -1,22 +1,40 @@
 # Rent vs Buy Calculator
 
-Break-even years for buying.
+**Monthly cost edge of owning versus renting — transaction costs punish short holds.**
 
-**▶ Live app: [https://shimrana00-ux.github.io/rent-vs-buy-calculator/](https://shimrana00-ux.github.io/rent-vs-buy-calculator/)**
+[![Live Demo](https://img.shields.io/badge/Live-Demo-16a34a?style=for-the-badge)](https://shimrana00-ux.github.io/rent-vs-buy-calculator/)
+[![Free](https://img.shields.io/badge/Free-Forever-0b3d2e?style=for-the-badge)](https://shimrana00-ux.github.io/rent-vs-buy-calculator/)
+[![MIT](https://img.shields.io/badge/License-MIT-111827?style=for-the-badge)](LICENSE)
 
-Free, browser-based financial tool from **Eleanor Ridge** — part of the 200-product Eleanor Ridge catalog by Shimran Alam. No sign-up, no paywall, runs entirely in your browser.
+**[▶ Open the live tool](https://shimrana00-ux.github.io/rent-vs-buy-calculator/)**
 
-## Use it
+---
 
-1. Open the [live app](https://shimrana00-ux.github.io/rent-vs-buy-calculator/) — or open `index.html` locally in any modern browser.
-2. Enter your numbers; results update instantly.
-3. Review the on-page assumptions before interpreting outputs.
+## What it does
 
-## Catalog
+Quick comparison of approximate monthly ownership cost versus rent using a simplified ownership-cost proxy. Helps frame whether buying looks expensive or cheap on a pure monthly basis before taxes, appreciation, and lifestyle factors.
 
-- All 200 Eleanor Ridge products: https://shimrana00-ux.github.io/fin/
-- Source: https://github.com/shimrana00-ux/rent-vs-buy-calculator
+---
 
-Education only, not financial advice. No brokerage connection or trade execution.
+## Features
 
-Built by Shimran Alam.
+- Live monthly own-cost edge
+- Contextual insight based on the spread
+- Reset + Copy results
+- Design System V3 UI
+
+---
+
+## Part of Eleanor Ridge
+
+One of **200 free quantitative finance tools**.  
+→ [Browse the full catalog](https://shimrana00-ux.github.io/fin/)  
+→ [Related: Mortgage Payoff](https://shimrana00-ux.github.io/mortgage-payoff-calculator/)
+
+## Disclaimer
+
+For education only. Simplified model. Real decisions need taxes, maintenance, appreciation, opportunity cost of down payment, and hold period. Not financial advice.
+
+## License
+
+MIT
