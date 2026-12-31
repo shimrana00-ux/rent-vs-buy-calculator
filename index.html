@@ -1,24 +1,142 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rent vs Buy Calculator — Shimran Alam</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 20% -10%,#14532d,transparent),#07110b;color:#eafff1}
-main{max-width:880px;margin:auto;padding:40px 20px}.badge{display:inline-block;padding:6px 12px;border:1px solid #2f7d4f;border-radius:999px;color:#8ef0b3;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:18px 0 10px}p{color:#b9d8c2;font-size:18px;line-height:1.6}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(142,240,179,.25);border-radius:24px;padding:26px;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}label{font-size:13px;color:#8ef0b3;letter-spacing:.06em;text-transform:uppercase}
-input{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid #2f7d4f;background:#0b1d12;color:#fff;font-size:18px}
-.out{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#065f46);text-align:center}
-.out b{font-size:clamp(30px,5vw,48px);display:block}.insight{margin-top:18px;border-left:4px solid #f5c542;padding:12px 16px;background:rgba(245,197,66,.08)}
-footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
-</style></head><body><main>
-<span class="badge">Personal · Eleanor Ridge free tool</span><h1>Rent vs Buy Calculator</h1><p>Break-even years for buying.</p>
-<section class="card"><div class="grid"><div><label for="a">Home price $</label><input id="a" type="number" step="any" value="350000"></div><div><label for="b">Rent/mo $</label><input id="b" type="number" step="any" value="1800"></div><div><label for="c">Rate %</label><input id="c" type="number" step="any" value="6.5"></div><div><label for="d">Years</label><input id="d" type="number" step="any" value="7"></div></div>
-<div class="out"><span>$/mo own cost edge</span><b id="result">—</b></div>
-<div class="insight"><strong>Desk note:</strong> Transaction costs punish short stays.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
-</main><script>
-const ids=['a','b','c','d'];
-function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
-let v; try{v=(a*0.07/12-b);}catch(e){v=NaN}
-document.getElementById('result').textContent=isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:2}):'—';}
-ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rent vs Buy Calculator — Eleanor Ridge</title>
+  <meta name="description" content="Free Rent vs Buy calculator. Estimate the monthly cost edge of owning versus renting. Part of Eleanor Ridge — 200 free quantitative finance tools.">
+  <meta name="theme-color" content="#050d0a">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050d0a;--border:rgba(155,216,180,0.18);--border-strong:rgba(155,216,180,0.32);--text:#f0fdf4;--text-secondary:#a7d4b8;--text-muted:#6b9b7d;--accent:#7ee2a8;--accent-soft:rgba(126,226,168,0.12);--gold:#e8c87a;--gold-soft:rgba(232,200,122,0.15);--positive:#4ade80;--negative:#f87171;--radius-sm:10px;--radius:16px;--radius-lg:24px;--radius-full:9999px;--ease:cubic-bezier(0.22,1,0.36,1);--duration:220ms}
+    *,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100dvh;font-family:"Inter",system-ui,sans-serif;font-feature-settings:"ss01","cv11";background:radial-gradient(ellipse 90% 60% at 15% -15%,rgba(20,83,45,0.55),transparent 55%),radial-gradient(ellipse 70% 50% at 90% 10%,rgba(15,60,40,0.25),transparent 50%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+    main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:48px 20px 80px}
+    .brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+    .brand::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    h1{font-size:clamp(2rem,5.5vw,3.15rem);font-weight:800;letter-spacing:-.038em;line-height:1.05;margin:0 0 12px;background:linear-gradient(135deg,#f0fdf4,#a7d4b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{font-size:1.05rem;color:var(--text-secondary);margin:0 0 36px;max-width:48ch}
+    .card{background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 26px;backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 24px 48px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+    .field{display:flex;flex-direction:column;gap:7px}
+    label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+    input[type=number]{width:100%;padding:14px 16px;font-size:1.125rem;font-weight:500;font-family:inherit;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:var(--radius-sm);outline:none;transition:border-color var(--duration) var(--ease),box-shadow var(--duration) var(--ease);-moz-appearance:textfield}
+    input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+    input[type=number]:hover{border-color:var(--border-strong)}input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .results{margin-top:28px;padding:24px;border-radius:var(--radius);background:linear-gradient(145deg,rgba(20,83,45,.55),rgba(5,13,10,.8));border:1px solid rgba(232,200,122,.35);display:grid;gap:18px}
+    .result-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+    .result-value{font-size:clamp(2.1rem,6vw,2.85rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .insight{padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:.9rem;color:var(--text-secondary)}
+    .insight strong{color:var(--gold)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    button{font-family:inherit;font-size:.9rem;font-weight:600;padding:11px 18px;border-radius:var(--radius-full);cursor:pointer;transition:all var(--duration) var(--ease);border:1px solid transparent}
+    .btn-reset{background:transparent;color:var(--gold);border-color:rgba(232,200,122,.45)}.btn-reset:hover{background:var(--gold-soft)}
+    .btn-copy{background:var(--accent-soft);color:var(--accent);border-color:rgba(126,226,168,.35)}.btn-copy:hover{background:rgba(126,226,168,.2)}.btn-copy.copied{color:var(--positive)}
+    .cross{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+    .cross a{padding:8px 14px;font-size:.85rem;font-weight:500;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border);border-radius:var(--radius-full);transition:all var(--duration) var(--ease)}
+    .cross a:hover{color:var(--accent);border-color:var(--border-strong);background:var(--accent-soft)}
+    .disclaimer{margin-top:22px;font-size:.82rem;color:var(--text-muted)}
+    footer{margin-top:48px;text-align:center;font-size:.8rem;color:var(--text-muted)}footer a{color:var(--accent);text-decoration:none;font-weight:500}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.card,header{animation:fadeUp .5s var(--ease) both}.card{animation-delay:.08s}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Eleanor Ridge</div>
+      <h1>Rent vs Buy Calculator</h1>
+      <p class="subtitle">Quick monthly cost comparison between owning and renting. Transaction costs punish short holds.</p>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div class="field">
+          <label for="price">Home price ($)</label>
+          <input id="price" type="number" value="350000" step="any" min="0" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="rent">Monthly rent ($)</label>
+          <input id="rent" type="number" value="1800" step="any" min="0" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="rate">Mortgage rate (%)</label>
+          <input id="rate" type="number" value="6.5" step="any" min="0" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="years">Expected years</label>
+          <input id="years" type="number" value="7" step="any" min="1" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="results" role="status" aria-live="polite">
+        <div>
+          <div class="result-label">Monthly own-cost edge</div>
+          <div class="result-value" id="edge">—</div>
+        </div>
+        <div class="insight" id="insight">
+          <strong>Insight:</strong> Enter price, rent, rate and expected hold period.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-reset" id="reset">Reset inputs</button>
+        <button type="button" class="btn-copy" id="copy">Copy results</button>
+      </div>
+
+      <p class="disclaimer">For education only — not financial advice. Simplified model (assumes ~7% annual ownership cost proxy). Real decisions need taxes, maintenance, appreciation, and opportunity cost of down payment.</p>
+    </section>
+
+    <nav class="cross" aria-label="Related tools">
+      <a href="https://shimrana00-ux.github.io/mortgage-calculator/">Mortgage</a>
+      <a href="https://shimrana00-ux.github.io/roic-calculator/">ROIC</a>
+      <a href="https://shimrana00-ux.github.io/wacc-calculator/">WACC</a>
+      <a href="https://shimrana00-ux.github.io/fin/">All 200 tools</a>
+    </nav>
+
+    <footer>
+      Free tool by <a href="https://github.com/shimrana00-ux">Eleanor Ridge</a> ·
+      <a href="https://github.com/shimrana00-ux/rent-vs-buy-calculator">Source</a> · MIT License
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const $=id=>document.getElementById(id);
+      const n=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0};
+      const defaults={price:"350000",rent:"1800",rate:"6.5",years:"7"};
+
+      function calc(){
+        const price=n("price"), rent=n("rent"), rate=n("rate"), years=n("years");
+        // Simple proxy: annual ownership cost ~7% of price → monthly, vs rent
+        const monthlyOwn = (price * 0.07) / 12;
+        const edge = monthlyOwn - rent; // positive = owning costs more per month
+
+        $("edge").textContent = Number.isFinite(edge)
+          ? (edge>=0?"+":"") + edge.toLocaleString(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0}) + "/mo"
+          : "—";
+
+        let msg="";
+        if(price<=0||rent<=0) msg="<strong>Insight:</strong> Enter positive home price and rent.";
+        else if(edge > 400) msg="<strong>Insight:</strong> Owning looks materially more expensive on a monthly basis. Strong rent case unless you expect high appreciation or long hold.";
+        else if(edge > 0) msg="<strong>Insight:</strong> Owning carries a modest monthly premium. Transaction costs still matter a lot for short holds.";
+        else if(edge > -300) msg="<strong>Insight:</strong> Roughly comparable monthly costs. Decision will turn on taxes, lifestyle, and expected appreciation.";
+        else msg="<strong>Insight:</strong> Owning appears cheaper monthly in this simplified model. Still stress-test with full costs and a longer horizon.";
+        $("insight").innerHTML=msg;
+      }
+
+      ["price","rent","rate","years"].forEach(id=>$(id).addEventListener("input",calc));
+      $("reset").onclick=()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);calc()};
+      $("copy").onclick=async()=>{
+        const t=`Monthly own-cost edge: ${$("edge").textContent}`;
+        try{await navigator.clipboard.writeText(t);const b=$("copy");b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy results";b.classList.remove("copied")},1600)}catch(e){}
+      };
+      calc();
+    })();
+  </script>
+</body>
+</html>
